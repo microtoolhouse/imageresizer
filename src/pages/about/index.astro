@@ -1,0 +1,60 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { seoData } from '../../data/seoData';
+
+const seo = seoData.about;
+const breadcrumbItems = seo.breadcrumbItems!;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  canonicalPath={seo.canonicalPath}
+  keywords={seo.keywords}
+  ogImage={seo.ogImage}
+  ogImageAlt={seo.ogImageAlt}
+  breadcrumbItems={seo.breadcrumbItems}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <div class="my-6">
+      <span class="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">About the Project</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950 dark:text-white mt-1">
+        About Image Resizer Online
+      </h1>
+      <p class="mt-3 text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
+        We built Image Resizer Online (<a href="https://imageresizerweb.com" class="text-neutral-900 dark:text-white underline underline-offset-2">imageresizerweb.com</a>) with a simple conviction: everyday digital utilities should be completely free, blindingly fast, and respect your privacy without compromises.
+      </p>
+    </div>
+
+    <div class="space-y-8 text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed border-t border-neutral-200 dark:border-neutral-800 pt-8">
+      <div>
+        <h2 class="text-xl font-bold text-neutral-950 dark:text-white mb-2">Our Privacy-First Mission</h2>
+        <p>
+          Most conventional online image resizers require uploading your files to remote cloud servers. This exposes sensitive personal documents, passport portraits, family memories, and digital signatures to third-party databases, potential data leaks, and commercial tracking.
+        </p>
+        <p class="mt-2">
+          Image Resizer Online is engineered differently. By harnessing modern Web APIs—specifically the <strong>HTML5 Canvas API</strong>, <strong>TypedArray memory buffers</strong>, and <strong>Web Workers</strong>—all image operations happen directly within your browser. Your images are never transmitted across the network, never stored on our servers, and never seen by anyone but you.
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#161618] p-6 shadow-2xs">
+        <h3 class="text-base font-bold text-neutral-950 dark:text-white mb-2">Key Engineering Principles</h3>
+        <ul class="space-y-2 list-disc list-inside text-neutral-600 dark:text-neutral-300">
+          <li><strong>Zero Server Uploads:</strong> Absolute confidentiality for government forms, visas, and signatures.</li>
+          <li><strong>No Paywalls or Hidden Subscriptions:</strong> Free access to exact KB compression and batch utilities with no watermarks.</li>
+          <li><strong>Precise Quality Optimization:</strong> Iterative binary search algorithms ensuring strict compliance with target kilobyte thresholds.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-neutral-950 dark:text-white mb-2">Contact & Feedback</h2>
+        <p>
+          We are committed to constantly refining our compression algorithms and tool ergonomics. If you have suggestions or encounter an issue, please reach out via our <a href="/contact/" class="text-[#0071e3] underline underline-offset-2">contact page</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>

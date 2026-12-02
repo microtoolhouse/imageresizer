@@ -1,0 +1,216 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { BulkResizerTool } from '../../components/BulkResizerTool';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQSection, { type FAQItem } from '../../components/FAQSection.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+import { seoData } from '../../data/seoData';
+
+const seo = seoData.bulk;
+const breadcrumbItems = seo.breadcrumbItems!;
+
+const bulkFAQs: FAQItem[] = [
+  {
+    question: 'Does bulk resizing reduce image quality?',
+    answer: 'Not necessarily. Bulk resizing only reduces image clarity if you set the compression quality slider too low. When resizing pixel dimensions with our multi-step stepped downsampling and bicubic interpolation, sharp edges and rich colors are faithfully preserved. Keeping quality at 85% to 90% produces visually identical output while substantially cutting down file size.'
+  },
+  {
+    question: 'Where can I download free bulk image resizer software for Windows?',
+    answer: 'You do not need to download or install third-party desktop software. Image Resizer Online runs directly in modern Windows web browsers (Chrome, Edge, Firefox) on Windows 10 and 11 with zero installation. If you require an offline native desktop program, popular choices include Microsoft PowerToys (Image Resizer utility) or FastStone Photo Resizer.'
+  },
+  {
+    question: 'Are there free online tools to resize multiple images in bulk?',
+    answer: 'Yes! Our Bulk Image Resizer is 100% free with no subscriptions, usage limits, or forced watermarks. You can drag and drop dozens of photos simultaneously, apply uniform dimensions, convert formats (JPG, PNG, WebP), and package all processed files in a convenient ZIP archive with total privacy.'
+  },
+  {
+    question: 'How can I bulk resize photos to a specific file size in KB, like exactly 20KB?',
+    answer: 'To compress photos down to strict kilobyte limits like 20KB, 50KB, or 100KB, use our dedicated exact KB tools (/resize-image-to-20kb/, /resize-image-to-50kb/, or /resize-image-to-100kb/). Our mathematical binary search compression engine automatically adjusts dimensions and JPEG/WebP quantization to guarantee your files stay strictly under your required byte limit.'
+  },
+  {
+    question: 'What is the best free bulk image resizer for photographers?',
+    answer: 'Image Resizer Online is ideal for photographers, graphic designers, and e-commerce merchants who need to quickly prepare full-resolution camera exports for website galleries, client proofs, and social media. Because processing runs entirely within local browser memory, your high-resolution original images and copyright are never exposed to remote servers.'
+  },
+  {
+    question: 'How many images can I batch resize simultaneously?',
+    answer: 'You can upload and batch process up to 50 images in a single session. Because processing is executed in your browser memory, performance depends on your device RAM and processor capability.'
+  },
+  {
+    question: 'How does client-side ZIP packaging work?',
+    answer: 'Once your images are processed, our tool uses client-side JavaScript (JSZip) to compress and bundle the files into an archive (.zip) directly inside your browser. No files are uploaded to an external server to create the archive.'
+  },
+  {
+    question: 'Can I set different dimensions for different photos in the batch?',
+    answer: 'The bulk resizer applies unified target dimensions (with optional aspect ratio locking) across all photos to streamline batch tasks. If you need distinct dimensions for specific individual images, use our single-image General Resizer on the homepage.'
+  },
+  {
+    question: 'Will all uploaded photos be converted to the same format?',
+    answer: 'Yes. You can select your desired output format (JPG, WebP, or PNG) in the common settings bar. All processed images will be standardized to this format in the generated ZIP file.'
+  },
+  {
+    question: 'Can I download images individually instead of downloading a ZIP?',
+    answer: 'Yes! Each photo card displays an individual "Download" link as soon as its processing is complete, allowing you to save specific files or download the entire archive.'
+  },
+  {
+    question: 'Is there any risk of losing photo metadata or privacy in bulk mode?',
+    answer: 'Your privacy is completely protected because your files are never uploaded to any remote server or third-party database. All processing takes place locally on your computer or phone.'
+  }
+];
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  canonicalPath={seo.canonicalPath}
+  keywords={seo.keywords}
+  ogImage={seo.ogImage}
+  ogImageAlt={seo.ogImageAlt}
+  softwareApp={seo.softwareApp}
+  breadcrumbItems={seo.breadcrumbItems}
+  faqs={bulkFAQs}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    {/* Hero Section */}
+    <div class="text-center max-w-3xl mx-auto pt-6 pb-4">
+      <div class="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 px-3 py-1 text-xs font-mono text-neutral-800 dark:text-neutral-200 shadow-2xs mb-3">
+        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+        Multi-Image Processing
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-neutral-950 dark:text-neutral-100">
+        Bulk Image Resizer Online
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        Batch resize, compress, and standardize multiple photos simultaneously. Apply uniform dimensions and download all results instantly in a single ZIP archive.
+      </p>
+    </div>
+
+    {/* Bulk Resizer Tool Component */}
+    <BulkResizerTool client:idle />
+
+    {/* Comprehensive 600+ Word Editorial Guide: About the Tool */}
+    <section class="my-16 max-w-4xl mx-auto space-y-12 content-auto" aria-labelledby="about-bulk-tool">
+      <article class="rounded-3xl border border-[#e5e5ea] dark:border-[#2c2c2e] bg-white dark:bg-[#161618] p-8 sm:p-12 shadow-xs space-y-8">
+        <header>
+          <span class="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 font-semibold">In-Depth Guide</span>
+          <h2 id="about-bulk-tool" class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white mt-1">
+            About the Bulk Image Resizer: Client-Side Batch Processing, JSZip Architecture & Workflow Automation
+          </h2>
+          <p class="mt-2 text-sm text-[#636366] dark:text-neutral-300 leading-relaxed">
+            An in-depth technical analysis on batch-processing dozens of images simultaneously in browser memory with uniform dimensions, automated format conversion, and client-side ZIP packaging.
+          </p>
+        </header>
+
+        <div class="space-y-6 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed border-t border-neutral-100 dark:border-neutral-800 pt-6">
+          <div>
+            <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white mb-2">The Batch Processing Paradigm: Eliminating the Friction of Manual Image Editing</h3>
+            <p>
+              In contemporary digital workflows, creative professionals, e-commerce managers, real estate specialists, and software developers routinely manage dozens or hundreds of digital photographs simultaneously. Manually opening individual image files inside heavyweight desktop graphics software (such as Adobe Photoshop or GIMP), cropping each canvas, tweaking export quality sliders, and saving each file one by one is an arduous, time-consuming bottleneck.
+            </p>
+            <p class="mt-2">
+              Legacy online batch converters attempt to solve this challenge by forcing users to upload full-resolution image queues to cloud servers. When handling 50 high-resolution smartphone or DSLR photographs—often totaling between 200MB and 500MB of raw data—uploading the entire bundle across typical broadband or mobile connections can take several minutes, frequently failing due to network timeouts, server payload limits, or paywalled queue restrictions.
+            </p>
+            <p class="mt-2">
+              Image Resizer Online eliminates both manual desktop overhead and cloud latency through high-throughput, on-device batch processing. By executing all image transformations locally inside your browser, batch operations begin the exact millisecond you drop your files into the interface, delivering instant batch resizing without uploading a single byte to external infrastructure.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white mb-2">Under the Hood: High-Performance Concurrent Processing & Browser Thread Management</h3>
+            <p>
+              Processing dozens of multi-megapixel photographs inside a single browser tab introduces complex memory and thread management challenges. A single 48-megapixel photo can expand into more than 190 megabytes of raw uncompressed RGBA pixel buffers in memory. If a naive script attempts to process 30 images simultaneously on the main browser thread, the user interface locks up, rendering the page unresponsive and triggering browser crash warnings.
+            </p>
+            <p class="mt-2">
+              Our Bulk Resizer implements an intelligent serialized worker queue. Files are ingested as asynchronous File object streams, queued systematically, and rendered onto isolated offscreen HTML5 Canvas surfaces. To maximize throughput without saturating hardware memory, the engine dynamically modulates concurrency based on available CPU cores. Intermediate image buffers are promptly garbage-collected upon Blob conversion, allowing our tool to fluidly process large collections of photos on lightweight laptops and smartphones without stutter or memory exhaustion.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white mb-2">Client-Side In-Memory ZIP Compilation via JSZip</h3>
+            <p>
+              A cornerstone of our bulk architecture is zero-server archive packaging. Once all images in your queue have completed bicubic downsampling and format encoding, our application compiles the resulting binary Blobs directly into a standardized `.zip` archive using client-side JSZip algorithms.
+            </p>
+            <p class="mt-2">
+              During this procedure, the ZIP file structure—including local file headers, central directory records, and CRC-32 checksum calculations—is computed strictly in client RAM. The final archive is delivered to your browser's download manager via an ephemeral object URL (`blob:url`). This enables instant single-click downloads of 50+ processed assets with zero cloud processing fees, zero remote file storage, and total immunity to server downtime.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white mb-2">Aspect Ratio Strategies Across Heterogeneous Batches</h3>
+            <p>
+              Real-world photo batches rarely contain identical source dimensions. A single photography session often contains a mixture of horizontal landscape orientations, vertical portrait shots, and square crops. Applying a single rigid width and height without intelligent ratio locking causes catastrophic distortion, stretching faces and distorting merchandise.
+            </p>
+            <p class="mt-2">
+              Our bulk resizer provides intelligent proportional scaling. When you specify a target constraint (such as a maximum width of 1200px) with aspect ratio locking enabled, each image's dimensions are calculated independently relative to its original geometry. A 4000×3000 landscape photo scales smoothly to 1200×900, while a 3000×4000 portrait photo scales proportionally to 900×1200, guaranteeing that every image in your batch preserves its original composition without distortion or awkward cropping.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white mb-2">Zero-Upload Commercial Confidentiality for Creative Professionals</h3>
+            <p>
+              Photographers, commercial graphic designers, and marketing agencies are bound by strict non-disclosure agreements (NDAs) and copyright restrictions. Uploading unreleased commercial lookbooks, confidential wedding shoots, or proprietary corporate headshots to free cloud conversion websites poses severe legal and intellectual property risks.
+            </p>
+            <p class="mt-2">
+              With Image Resizer Online, your creative assets never leave your computer or mobile device. All transformations occur within your browser's isolated local sandbox. As soon as you conclude your editing session or close the browser tab, all allocated image buffers are instantly wiped from memory, ensuring complete confidentiality, zero copyright infringement, and total peace of mind for professional creators.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      {/* Practical Use Cases Grid */}
+      <div class="rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#161618] p-6 sm:p-10 shadow-2xs">
+        <h2 class="text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">
+          When to Use Bulk Image Resizing
+        </h2>
+        <p class="mt-3 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+          Manually resizing dozens of pictures in desktop graphics software is tedious. Our bulk resizer provides an instant, browser-based workflow for creators, developers, and online store owners:
+        </p>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-neutral-100 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 p-4">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-neutral-900 dark:text-white font-semibold mb-1">
+              E-Commerce Stores
+            </h3>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300">
+              Standardize hundreds of product catalog photos to uniform 1200×1200 px dimensions for Amazon, Shopify, or WooCommerce.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-neutral-100 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 p-4">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-neutral-900 dark:text-white font-semibold mb-1">
+              Real Estate Listings
+            </h3>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300">
+              Downsize high-resolution property photography to 1920×1080 px for rapid MLS portal uploading without upload timeout errors.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-neutral-100 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 p-4">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-neutral-900 dark:text-white font-semibold mb-1">
+              Event Photography
+            </h3>
+            <p class="text-xs text-neutral-600 dark:text-neutral-300">
+              Compress raw event shoots to lightweight preview galleries before emailing or uploading to client presentation proofs.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="text-lg font-bold text-neutral-950 dark:text-white mt-8">
+          How to Batch Resize Images Efficiently
+        </h3>
+        <ol class="mt-3 space-y-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 list-decimal list-inside">
+          <li><strong>Upload Batch:</strong> Select multiple files or drag a group of JPG, PNG, and WebP images directly into the dropzone.</li>
+          <li><strong>Configure Dimensions:</strong> Set your target width and height in pixels. Keep "Lock Aspect Ratio" checked to preserve natural proportions.</li>
+          <li><strong>Select Format:</strong> Pick JPG for photos, PNG for illustrations, or WebP for minimal byte sizes.</li>
+          <li><strong>Process & Download:</strong> Click "Process All Images" to run the batch queue, then click "Download All as ZIP" to receive your bundled archive.</li>
+        </ol>
+      </div>
+    </section>
+
+    {/* FAQs */}
+    <FAQSection faqs={bulkFAQs} title="Bulk Image Resizer FAQs" />
+
+    {/* Related Tools */}
+    <RelatedTools currentToolHref="/bulk-image-resizer/" />
+  </div>
+</Layout>

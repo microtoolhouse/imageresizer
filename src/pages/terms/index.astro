@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { seoData } from '../../data/seoData';
+
+const seo = seoData.terms;
+const breadcrumbItems = seo.breadcrumbItems!;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  canonicalPath={seo.canonicalPath}
+  keywords={seo.keywords}
+  ogImage={seo.ogImage}
+  ogImageAlt={seo.ogImageAlt}
+  breadcrumbItems={seo.breadcrumbItems}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <div class="my-6">
+      <span class="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">Legal Agreement</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950 dark:text-white mt-1">
+        Terms and Conditions
+      </h1>
+    </div>
+
+    <div class="space-y-6 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed border-t border-neutral-200 dark:border-neutral-800 pt-8">
+      <div>
+        <h2 class="text-lg font-bold text-neutral-950 dark:text-white mb-2">1. Acceptance of Terms</h2>
+        <p>
+          By accessing and using <strong>Image Resizer Online</strong> (<a href="https://imageresizerweb.com" class="text-neutral-950 dark:text-white underline">imageresizerweb.com</a>), you agree to comply with and be bound by these Terms and Conditions. If you do not agree with any part of these terms, you should discontinue using the website immediately.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-neutral-950 dark:text-white mb-2">2. Use License & Free Service</h2>
+        <p>
+          Image Resizer Online grants you a free, non-exclusive, non-transferable, revocable license to utilize the client-side image resizing, compression, and conversion tools for personal, academic, or commercial purposes.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-neutral-950 dark:text-white mb-2">3. User Responsibility & Content Ownership</h2>
+        <p>
+          You retain full, unrestricted ownership and copyright of any image files processed through our website. Because images are processed in your local browser environment, you are solely responsible for ensuring that you have the legal right, authorization, or license to modify, resize, or compress the images you select.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-neutral-950 dark:text-white mb-2">4. Disclaimer of Warranties</h2>
+        <p>
+          The service is provided on an "as is" and "as available" basis without warranties of any kind, whether express or implied. While we employ high-precision downsampling algorithms and strict binary search routines, we make no guarantee that every image can achieve an exact target kilobyte size without perceptual degradation if the original resolution or complexity exceeds standard boundaries.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-neutral-950 dark:text-white mb-2">5. Limitation of Liability</h2>
+        <p>
+          In no event shall Image Resizer Online, its authors, or operators be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of or inability to use the service, including data corruption, missed portal deadlines, or rejected application submissions.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-neutral-950 dark:text-white mb-2">6. Modifications to Terms</h2>
+        <p>
+          We reserve the right to modify or replace these Terms at any time. Continued use of the website following any changes constitutes acceptance of the new terms.
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>

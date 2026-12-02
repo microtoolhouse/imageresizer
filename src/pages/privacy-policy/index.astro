@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { seoData } from '../../data/seoData';
+
+const seo = seoData.privacy;
+const breadcrumbItems = seo.breadcrumbItems!;
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  canonicalPath={seo.canonicalPath}
+  keywords={seo.keywords}
+  ogImage={seo.ogImage}
+  ogImageAlt={seo.ogImageAlt}
+  breadcrumbItems={seo.breadcrumbItems}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <div class="my-6">
+      <span class="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-neutral-400">Legal Document</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950 dark:text-white mt-1">
+        Privacy Policy
+      </h1>
+    </div>
+
+    <div class="space-y-6 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed border-t border-neutral-200 dark:border-neutral-800 pt-8">
+      <div>
+        <h2 class="text-lg font-bold text-neutral-950 dark:text-white mb-2">1. Our Core Commitment: 100% Client-Side Processing</h2>
+        <p>
+          At <strong>Image Resizer Online</strong> (accessible from <a href="https://imageresizerweb.com" class="text-neutral-950 dark:text-white underline">imageresizerweb.com</a>), your privacy is our highest priority.
+        </p>
+        <p class="mt-2">
+          <strong>We do not upload, transmit, store, or view your images on our servers.</strong> All image loading, pixel dimension modifications, quality adjustments, format conversions, and ZIP bundle creations occur exclusively within your device's web browser using client-side JavaScript and the HTML5 Canvas API. Your pictures, confidential documents, and digital signatures remain strictly on your machine.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-neutral-950 dark:text-white mb-2">2. Information We Collect Automatically</h2>
+        <p>
+          Like most web services, our hosting provider (Cloudflare) and server logs may collect standard non-personally identifiable diagnostic information transmitted by your browser. This includes:
+        </p>
+        <ul class="mt-2 space-y-1 list-disc list-inside text-neutral-600 dark:text-neutral-300">
+          <li>Browser type and version</li>
+          <li>Operating system</li>
+          <li>Referring web addresses and exit pages</li>
+          <li>Date and time of requests</li>
+          <li>IP addresses (anonymized for security and DDoS mitigation)</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-neutral-950 dark:text-white mb-2">3. Cookies and Advertising Partners</h2>
+        <p>
+          We do not use cookies to track your personal files or image activity. However, third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to our website or other websites:
+        </p>
+        <ul class="mt-2 space-y-1 list-disc list-inside text-neutral-600 dark:text-neutral-300">
+          <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to our site and/or other sites on the Internet.</li>
+          <li>Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" class="text-neutral-950 dark:text-white underline">Google Ads Settings</a>.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-neutral-950 dark:text-white mb-2">4. Temporary Browser Memory & Object URLs</h2>
+        <p>
+          When you resize an image, your browser allocates local memory for rendering. When you download the result or reset the tool, our application immediately invokes <code>URL.revokeObjectURL()</code> to garbage-collect and purge the cached image data from your browser memory.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-neutral-950 dark:text-white mb-2">5. Children's Information</h2>
+        <p>
+          Image Resizer Online does not knowingly collect any Personal Identifiable Information from children under the age of 13.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-bold text-neutral-950 dark:text-white mb-2">6. Contact Information</h2>
+        <p>
+          If you have additional questions or require more information about our Privacy Policy, please contact us at <a href="mailto:privacy@imageresizerweb.com" class="text-neutral-950 dark:text-white underline font-mono">privacy@imageresizerweb.com</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>

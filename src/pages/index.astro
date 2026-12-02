@@ -1,11 +1,382 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import { ImageResizerTool } from '../components/ImageResizerTool';
+import FAQSection, { type FAQItem } from '../components/FAQSection.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+import { seoData } from '../data/seoData';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const seo = seoData.home;
+
+const homeFAQs: FAQItem[] = [
+  {
+    question: 'Is image Resizer a safe website?',
+    answer: 'Yes, Image Resizer Online is 100% safe and secure. Unlike traditional online converters that upload your personal photos, official documents, or biometric signatures to remote cloud servers, our tool processes all images locally inside your web browser using HTML5 Canvas and Web Workers. Your images never leave your computer or smartphone, are never stored on any database, and cannot be intercepted or viewed by anyone.'
+  },
+  {
+    question: 'What is the best photo resizer?',
+    answer: 'Image Resizer Online is widely recognized as one of the best free photo resizers because it combines zero-upload privacy with mathematical exact KB compression (such as 20KB, 50KB, and 100KB), multi-step bicubic downsampling, bulk batch processing, and Instagram presets. There are no watermarks, no account registrations, and no subscription paywalls.'
+  },
+  {
+    question: 'Is image resizer free?',
+    answer: 'Yes, 100% free. There are no subscriptions, no hidden limits, and no watermarks added to your images. You can resize, compress, and convert as many photos as you want without paying a penny or creating an account.'
+  },
+  {
+    question: 'Is it a simple image resizer?',
+    answer: 'Yes. Simply drop your image into the tool, pick your target file size (e.g. 20KB, 50KB, 100KB) or enter custom dimensions, and click Download. Everything is designed to be fast, intuitive, and distraction-free on both mobile and desktop.'
+  },
+  {
+    question: 'Can I do an AI image resize online free?',
+    answer: 'Yes! Our intelligent on-device scaling algorithm acts like smart AI resizing by analyzing image pixel density, edge contrast, and alpha channels. It dynamically computes optimal bicubic downsampling and DCT quality adjustments to maximize sharpness while keeping files extremely small, entirely free in your browser.'
+  },
+  {
+    question: 'Is it possible to reduce image size in KB?',
+    answer: 'Yes, absolutely. You can set an exact maximum file size—such as 20KB for signatures, 50KB for passport photos, or 100KB for web uploads. Our iterative compression engine mathematically guarantees the resulting image will strictly fit under your chosen KB limit.'
+  },
+  {
+    question: 'How does Image Resizer Online process my pictures without uploading them?',
+    answer: 'Our image processing engine operates entirely in your browser using the HTML5 Canvas API and modern Web Workers. When you select an image, your browser memory reads the pixel data, calculates new dimensions, and performs downsampling locally. Your files never touch an external server, guaranteeing complete privacy.'
+  },
+  {
+    question: 'Can I resize an image to an exact file size like 20KB, 50KB, or 100KB?',
+    answer: 'Yes! By default, our tool opens in "Compress to Exact KB" mode. Our engine performs an iterative binary search across compression quality and dimension ratios to strictly guarantee your image stays under the target size.'
+  },
+  {
+    question: 'What image file formats are supported?',
+    answer: 'We support JPG (JPEG), PNG, and WebP. You can freely convert between these formats during resizing. WebP is recommended for modern web pages due to its superior compression ratio and alpha transparency support.'
+  },
+  {
+    question: 'Will resizing an image reduce its clarity or make it blurry?',
+    answer: 'Downscaling an image to smaller dimensions does not create blurriness if done correctly. We employ multi-step stepped downsampling with bicubic interpolation, which prevents pixel distortion and aliasing artifacts. However, compressing an image to an aggressive file size (such as under 20KB) naturally requires discarding some high-frequency detail.'
+  },
+  {
+    question: 'How do I maintain the original aspect ratio while resizing?',
+    answer: 'The "Ratio locked" toggle is enabled by default. When locked, changing the width automatically updates the height proportionally (and vice versa) based on the original aspect ratio, preventing stretched or distorted photos.'
+  },
+  {
+    question: 'Can I resize multiple images at the same time?',
+    answer: 'Yes! Visit our Bulk Image Resizer (/bulk-image-resizer/) where you can drag and drop dozens of photos at once, apply uniform dimensions or compression settings, and download all processed images in a single ZIP archive.'
+  }
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title={seo.title}
+  description={seo.description}
+  canonicalPath={seo.canonicalPath}
+  keywords={seo.keywords}
+  ogImage={seo.ogImage}
+  ogImageAlt={seo.ogImageAlt}
+  isHomePage={true}
+  softwareApp={seo.softwareApp}
+  faqs={homeFAQs}
+>
+  {/* Hero Section - Apple Inspired Minimal Elegance */}
+  <section class="relative overflow-hidden pt-12 pb-8 sm:pt-16 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+    <!-- Subtle Apple ambient lighting -->
+    <div class="pointer-events-none absolute inset-x-0 -top-24 -z-10 flex justify-center overflow-hidden blur-3xl opacity-20" aria-hidden="true">
+      <div class="h-72 w-[50rem] bg-gradient-to-b from-[#0071e3] to-purple-400"></div>
+    </div>
+
+    <!-- Apple-style Pill Badge -->
+    <div class="inline-flex items-center gap-2 rounded-full border border-[#d2d2d7]/70 dark:border-[#38383a] bg-white/80 dark:bg-[#1c1c1e]/80 px-4 py-1.5 text-xs text-[#1d1d1f] dark:text-[#f5f5f7] shadow-xs backdrop-blur-md mb-6">
+      <!-- <span class="flex h-2 w-2 rounded-full bg-[#34c759] animate-pulse"></span>
+      <span class="font-medium text-black dark:text-white">100% On-Device</span>
+      <span class="text-neutral-300 dark:text-neutral-600">•</span> -->
+      <span class="text-neutral-600 dark:text-neutral-300">Your photos never leave your device</span>
+    </div>
+
+    <!-- Apple-style Big Confident Headline -->
+    <h1 class="text-4xl sm:text-6xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white max-w-3xl mx-auto leading-[1.12]">
+      Precision in every pixel.
+      <span class="block text-neutral-600 dark:text-neutral-200 font-normal text-2xl sm:text-4xl mt-2">
+        Free Online Image Resizer
+      </span>
+    </h1>
+
+    <p class="mt-4 text-base sm:text-lg text-[#636366] dark:text-neutral-300 max-w-2xl mx-auto leading-relaxed font-normal">
+      Downscale dimensions, compress to exact kilobytes, and convert formats with uncompromising clarity. Built with complete browser privacy.
+    </p>
+
+    <!-- Quick Access Preset Buttons (5 core tools) -->
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+      <a
+        href="/resize-image-to-20kb/"
+        class="inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#1c1c1e] hover:bg-neutral-50 dark:hover:bg-[#2c2c2e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-[#d2d2d7] dark:border-[#38383a] hover:border-neutral-400 dark:hover:border-neutral-500 px-5 py-2.5 text-xs sm:text-sm font-medium shadow-2xs hover:shadow-xs active:scale-[0.98] transition-all cursor-pointer group"
+      >
+        <span>Resize to 20KB</span>
+        <span class="text-neutral-400 group-hover:text-[#1d1d1f] dark:group-hover:text-white transition-colors">→</span>
+      </a>
+
+      <a
+        href="/resize-image-to-50kb/"
+        class="inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#1c1c1e] hover:bg-neutral-50 dark:hover:bg-[#2c2c2e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-[#d2d2d7] dark:border-[#38383a] hover:border-neutral-400 dark:hover:border-neutral-500 px-5 py-2.5 text-xs sm:text-sm font-medium shadow-2xs hover:shadow-xs active:scale-[0.98] transition-all cursor-pointer group"
+      >
+        <span>Resize to 50KB</span>
+        <span class="text-neutral-400 group-hover:text-[#1d1d1f] dark:group-hover:text-white transition-colors">→</span>
+      </a>
+
+      <a
+        href="/resize-image-to-100kb/"
+        class="inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#1c1c1e] hover:bg-neutral-50 dark:hover:bg-[#2c2c2e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-[#d2d2d7] dark:border-[#38383a] hover:border-neutral-400 dark:hover:border-neutral-500 px-5 py-2.5 text-xs sm:text-sm font-medium shadow-2xs hover:shadow-xs active:scale-[0.98] transition-all cursor-pointer group"
+      >
+        <span>Resize to 100KB</span>
+        <span class="text-neutral-400 group-hover:text-[#1d1d1f] dark:group-hover:text-white transition-colors">→</span>
+      </a>
+
+      <a
+        href="/bulk-image-resizer/"
+        class="inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#1c1c1e] hover:bg-neutral-50 dark:hover:bg-[#2c2c2e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-[#d2d2d7] dark:border-[#38383a] hover:border-neutral-400 dark:hover:border-neutral-500 px-5 py-2.5 text-xs sm:text-sm font-medium shadow-2xs hover:shadow-xs active:scale-[0.98] transition-all cursor-pointer group"
+      >
+        <span>Bulk Resizer</span>
+        <span class="text-neutral-400 group-hover:text-[#1d1d1f] dark:group-hover:text-white transition-colors">→</span>
+      </a>
+
+      <a
+        href="/instagram-image-resizer/"
+        class="inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#1c1c1e] hover:bg-neutral-50 dark:hover:bg-[#2c2c2e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-[#d2d2d7] dark:border-[#38383a] hover:border-neutral-400 dark:hover:border-neutral-500 px-5 py-2.5 text-xs sm:text-sm font-medium shadow-2xs hover:shadow-xs active:scale-[0.98] transition-all cursor-pointer group"
+      >
+        <span>Instagram Resizer</span>
+        <span class="text-neutral-400 group-hover:text-[#1d1d1f] dark:group-hover:text-white transition-colors">→</span>
+      </a>
+    </div>
+  </section>
+
+  {/* Main Core Tool - Default Exact KB Compressor with Pointer Cursors */}
+  <section class="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto" aria-label="Image Resizer Tool">
+    <ImageResizerTool
+      client:idle
+      initialMode="exact-kb"
+      initialTargetKB={50}
+      title="Online Image Resizer & Compressor"
+      badge="Exact Target Compression"
+    />
+  </section>
+
+  {/* Apple-style Product Pillars (Clean, Confident, Human) */}
+  <section class="my-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto content-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white">
+        Engineered for clarity. Built for trust.
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-[#636366] dark:text-neutral-300">
+        A modern utility that operates entirely inside your browser's local memory.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-3xl border border-[#e5e5ea] dark:border-[#2c2c2e] bg-white dark:bg-[#161618] p-7 shadow-xs flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center justify-center h-10 w-10 rounded-2xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-[#f5f5f7] mb-4">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white">Private by design.</h3>
+          <p class="mt-2 text-xs sm:text-sm leading-relaxed text-[#636366] dark:text-neutral-300">
+            Your photos, biometric signatures, and confidential documents never touch any server. All processing executes locally on your iPhone, Mac, or PC.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800 text-xs font-medium text-[#1d1d1f] dark:text-neutral-200">
+          Zero cloud uploads
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-[#e5e5ea] dark:border-[#2c2c2e] bg-white dark:bg-[#161618] p-7 shadow-xs flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center justify-center h-10 w-10 rounded-2xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-[#f5f5f7] mb-4">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white">Exact to the byte.</h3>
+          <p class="mt-2 text-xs sm:text-sm leading-relaxed text-[#636366] dark:text-neutral-300">
+            Mathematically guarantees images fit strictly under official 20KB, 50KB, or 100KB thresholds for recruitment, passport, and exam portals without rejection.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800 text-xs font-medium text-[#1d1d1f] dark:text-neutral-200">
+          Strict size guarantee
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-[#e5e5ea] dark:border-[#2c2c2e] bg-white dark:bg-[#161618] p-7 shadow-xs flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center justify-center h-10 w-10 rounded-2xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-[#f5f5f7] mb-4">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white">Retina downscaling.</h3>
+          <p class="mt-2 text-xs sm:text-sm leading-relaxed text-[#636366] dark:text-neutral-300">
+            Multi-step half-scaling with high-precision bicubic interpolation prevents pixel aliasing, ringing, and color banding during dimension reduction.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800 text-xs font-medium text-[#1d1d1f] dark:text-neutral-200">
+          Zero compression blur
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Supported Formats Section */}
+  <section id="supported-formats" class="my-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto content-auto">
+    <div class="rounded-3xl border border-[#e5e5ea] dark:border-[#2c2c2e] bg-white dark:bg-[#161618] p-8 sm:p-12 shadow-xs">
+      <div class="max-w-2xl">
+        <span class="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-400 font-semibold">Formats</span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white mt-1">
+          Universal Compatibility
+        </h2>
+        <p class="mt-2 text-sm text-[#636366] dark:text-neutral-300">
+          Convert seamlessly between modern and traditional formats with automatic alpha transparency handling.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-neutral-100 dark:border-neutral-800 bg-[#fbfbfd] dark:bg-neutral-900 p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-base font-semibold text-[#1d1d1f] dark:text-white">JPEG / JPG</span>
+            <span class="text-[10px] font-mono rounded-full bg-neutral-200/80 dark:bg-neutral-800 px-2.5 py-0.5 text-neutral-700 dark:text-neutral-200">Universal</span>
+          </div>
+          <p class="text-xs text-[#636366] dark:text-neutral-300 leading-relaxed">
+            The standard for photography and official portal submissions. High compression ratio with natural color preservation.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-100 dark:border-neutral-800 bg-[#fbfbfd] dark:bg-neutral-900 p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-base font-semibold text-[#1d1d1f] dark:text-white">PNG</span>
+            <span class="text-[10px] font-mono rounded-full bg-neutral-200/80 dark:bg-neutral-800 px-2.5 py-0.5 text-neutral-700 dark:text-neutral-200">Lossless</span>
+          </div>
+          <p class="text-xs text-[#636366] dark:text-neutral-300 leading-relaxed">
+            Preserves transparent alpha backgrounds and sharp contrast lines for digital signatures, logos, and stamps.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-neutral-100 dark:border-neutral-800 bg-[#fbfbfd] dark:bg-neutral-900 p-5">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-base font-semibold text-[#1d1d1f] dark:text-white">WebP</span>
+            <span class="text-[10px] font-mono rounded-full bg-neutral-200/80 dark:bg-neutral-800 px-2.5 py-0.5 text-neutral-700 dark:text-neutral-200">Next-Gen</span>
+          </div>
+          <p class="text-xs text-[#636366] dark:text-neutral-300 leading-relaxed">
+            Modern high-efficiency format delivering up to 35% smaller file sizes than JPEG while supporting full transparency.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Step-by-Step Guide */}
+  <section class="my-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto content-auto">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-400 font-semibold">Workflow</span>
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white mt-1">
+        Three simple steps.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="flex flex-col p-6 rounded-3xl border border-[#e5e5ea] dark:border-[#2c2c2e] bg-white dark:bg-[#161618]">
+        <span class="text-xs font-mono text-neutral-400 dark:text-neutral-400 font-semibold mb-2">01</span>
+        <h3 class="text-base font-semibold text-[#1d1d1f] dark:text-white">Select Photo</h3>
+        <p class="mt-2 text-xs text-[#636366] dark:text-neutral-300 leading-relaxed">
+          Drag and drop your picture or select from your camera roll. JPG, JPEG, PNG, and WebP are loaded instantly into local memory.
+        </p>
+      </div>
+
+      <div class="flex flex-col p-6 rounded-3xl border border-[#e5e5ea] dark:border-[#2c2c2e] bg-white dark:bg-[#161618]">
+        <span class="text-xs font-mono text-neutral-400 dark:text-neutral-400 font-semibold mb-2">02</span>
+        <h3 class="text-base font-semibold text-[#1d1d1f] dark:text-white">Choose Size or KB</h3>
+        <p class="mt-2 text-xs text-[#636366] dark:text-neutral-300 leading-relaxed">
+          Choose a preset file size like 20KB, 50KB, or 100KB, or enter custom pixel dimensions with aspect ratio lock.
+        </p>
+      </div>
+
+      <div class="flex flex-col p-6 rounded-3xl border border-[#e5e5ea] dark:border-[#2c2c2e] bg-white dark:bg-[#161618]">
+        <span class="text-xs font-mono text-neutral-400 dark:text-neutral-400 font-semibold mb-2">03</span>
+        <h3 class="text-base font-semibold text-[#1d1d1f] dark:text-white">Instant Download</h3>
+        <p class="mt-2 text-xs text-[#636366] dark:text-neutral-300 leading-relaxed">
+          Preview real-time before-and-after savings. Click download to receive your optimized file with zero watermark.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Comprehensive 600+ Word Editorial Guide: About the Tool */}
+  <section class="my-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto content-auto" aria-labelledby="about-tool-heading">
+    <article class="rounded-3xl border border-[#e5e5ea] dark:border-[#2c2c2e] bg-white dark:bg-[#161618] p-8 sm:p-12 shadow-xs space-y-8">
+      <header>
+        <span class="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 font-semibold">In-Depth Guide</span>
+        <h2 id="about-tool-heading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white mt-1">
+          About Image Resizer Online: Architecture, Privacy & Precision
+        </h2>
+        <p class="mt-2 text-sm text-[#636366] dark:text-neutral-300 leading-relaxed">
+          Discover how our client-side image processing engine delivers studio-grade resizing and mathematical exact-kilobyte compression without exposing your confidential media to remote cloud servers.
+        </p>
+      </header>
+
+      <div class="space-y-6 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed border-t border-neutral-100 dark:border-neutral-800 pt-6">
+        <div>
+          <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white mb-2">The Philosophy of Zero-Upload Image Optimization</h3>
+          <p>
+            In an era where personal data and biometric documents are constantly digitized, online image utilities have historically posed a significant privacy dilemma. Traditional photo resizers and format converters operate by receiving your original photograph over an unencrypted or third-party web connection, loading the binary file onto remote cloud storage buckets, processing it through server-side libraries such as ImageMagick or Sharp, and then sending a modified asset back across the internet. This legacy architecture needlessly exposes sensitive personal identification, employment signatures, passport portraits, and copyrighted photography to unauthorized caching, third-party log retention, and server-side scraping.
+          </p>
+          <p class="mt-2">
+            Image Resizer Online was architected from the ground up to completely eliminate cloud intermediaries. Every operation—from raw pixel ingestion and dimension downsampling to Discrete Cosine Transform (DCT) matrix quantization and multi-file ZIP compilation—takes place 100% inside your local device memory. Whether you are operating on an Apple iPhone, a MacBook Pro, a Windows workstation, an Android tablet, or a Chromebook, your media assets never traverse the network. Once you close or refresh your browser tab, all allocated memory buffers are immediately purged via native garbage collection routines, delivering unmatched security for digital signatures, visa headshots, and confidential legal documents.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white mb-2">How the HTML5 Canvas & Web Worker Engine Works</h3>
+          <p>
+            Our processing core leverages modern web platform standards to achieve near-instant execution speed without requiring third-party software installations. When an image file is dropped into our interface, the browser initializes a local File handle and decodes the image stream directly into an offscreen HTML5 Canvas surface. To prevent browser UI stutter during intensive operations, heavy calculations are offloaded to asynchronous background Web Workers.
+          </p>
+          <p class="mt-2">
+            Rather than performing crude single-step nearest-neighbor scaling—which causes jagged stair-stepped lines and pixel pixelation—our engine utilizes multi-step stepped downsampling with high-precision bicubic interpolation. The algorithm scales down high-resolution smartphone images (such as 12-megapixel to 48-megapixel camera captures) in consecutive half-scale increments until reaching the desired target width and height. This mathematical technique preserves high-frequency edge definition, prevents chromatic aberration, and retains sharp eye contours and text details in passport photos, college identity badges, and digital application forms.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white mb-2">Mathematical Exact KB Compression vs. Guesswork Sliders</h3>
+          <p>
+            One of the most frustrating aspects of preparing files for government portals (such as UPSC, SSC, IBPS, state public service commissions, and national visa authorities) is complying with strict file size ceilings. Submission forms frequently reject images that exceed 20KB, 50KB, or 100KB by even a single byte. Conventional photo editors force users to guess arbitrary percentage numbers on a quality slider, repeatedly saving and checking file properties until the file happens to squeak under the limit.
+          </p>
+          <p class="mt-2">
+            Image Resizer Online solves this with a specialized iterative binary search compression engine. When you specify a target file size (such as 20KB, 50KB, or 100KB), the engine performs dynamic binary convergence on the JPEG or WebP quality factors. If the native pixel dimensions are too massive for the byte budget (for example, attempting to fit a 4000×3000 pixel portrait into 20KB without catastrophic artifacting), the engine intelligently engages resolution reduction down to proportional dimensions (such as 400×300 px), ensuring that compression artifacts remain invisible while strictly guaranteeing that the final output never exceeds the requested kilobyte threshold.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white mb-2">Core Feature Suite & Format Flexibility</h3>
+          <p>
+            Image Resizer Online provides a comprehensive set of non-destructive image manipulation tools tailored for creators, photographers, job applicants, and web engineers:
+          </p>
+          <ul class="mt-3 space-y-2 list-disc list-inside">
+            <li><strong>Exact Target Kilobyte Presets:</strong> One-click conversion to official 20KB, 50KB, and 100KB thresholds with real-time before-and-after byte counter feedback.</li>
+            <li><strong>Custom Pixel Dimensions & Aspect Ratio Locking:</strong> Define exact pixel widths and heights with synchronized proportional scaling to eliminate stretched or distorted images.</li>
+            <li><strong>Universal Format Translation:</strong> Seamlessly transcode between standard JPEG/JPG, lossless PNG with alpha transparency preservation, and modern next-generation WebP formats.</li>
+            <li><strong>High-Speed Bulk Batch Processing:</strong> Upload and standardize dozens of photos simultaneously with client-side JSZip packaging that bundles all processed outputs into an instant ZIP archive.</li>
+            <li><strong>Social Media Presets:</strong> Pre-calibrated 1080px configurations for Instagram Square (1:1), Portrait (4:5), and Stories/Reels (9:16) with letterbox padding controls.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-white mb-2">Technical SEO & Web Performance Benefits</h3>
+          <p>
+            Beyond official document uploads, image optimization is the cornerstone of modern web performance and search engine ranking. Uncompressed photography accounts for the majority of page weight on commercial websites, directly harming Google Core Web Vitals—specifically Largest Contentful Paint (LCP) and Cumulative Layout Shift (CLS). By optimizing website hero images, blog headers, and e-commerce product catalogs with our WebP and exact KB compressors, webmasters can drastically reduce page load latency, improve mobile conversion rates, and minimize bandwidth hosting bills without sacrificing visual polish.
+          </p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  {/* FAQs with the 4 user questions at the top */}
+  <div class="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+    <FAQSection faqs={homeFAQs} />
+  </div>
+
+  {/* Related Tools */}
+  <div class="px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+    <RelatedTools currentToolHref="/" />
+  </div>
 </Layout>

@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const toolShortcuts = [
+  {
+    title: 'Resize to 20KB',
+    desc: 'Government forms, UPSC, SSC & digital signatures.',
+    href: '/resize-image-to-20kb/',
+    badge: '≤ 20KB',
+  },
+  {
+    title: 'Resize to 50KB',
+    desc: 'Passport photos, US DS-160 & Schengen visas.',
+    href: '/resize-image-to-50kb/',
+    badge: '≤ 50KB',
+  },
+  {
+    title: 'Resize to 100KB',
+    desc: 'Web images, Core Web Vitals & e-commerce.',
+    href: '/resize-image-to-100kb/',
+    badge: '≤ 100KB',
+  },
+  {
+    title: 'Bulk Image Resizer',
+    desc: 'Batch process up to 50 photos with ZIP download.',
+    href: '/bulk-image-resizer/',
+    badge: 'Multi-Queue',
+  },
+  {
+    title: 'Instagram Resizer',
+    desc: '1:1 Square, 4:5 Portrait & 9:16 Story no-crop fit.',
+    href: '/instagram-image-resizer/',
+    badge: '1080px',
+  },
+];
+---
+
+<Layout
+  title="404 – Page Not Found | Image Resizer Online"
+  description="The requested page could not be found. Explore our free, client-side image resizing and exact KB compression tools."
+  robots="noindex, follow"
+  noCanonical={true}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
+    <!-- Status Pill -->
+    <div class="inline-flex items-center gap-2 rounded-full border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161618] px-4 py-1.5 text-xs font-mono text-neutral-600 dark:text-neutral-400 shadow-2xs mb-6">
+      <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+      HTTP 404 • Resource Missing
+    </div>
+
+    <!-- Main Heading -->
+    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#1d1d1f] dark:text-white">
+      404 – Page Not Found
+    </h1>
+
+    <p class="mt-4 text-sm sm:text-base text-[#636366] dark:text-neutral-300 max-w-xl mx-auto leading-relaxed">
+      The address you entered does not match any existing page, or the file may have been moved. All our image utilities remain fully operational.
+    </p>
+
+    <!-- Homepage Action Button -->
+    <div class="mt-8 flex justify-center">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white px-6 py-3 text-sm font-semibold shadow-xs hover:shadow-sm active:scale-[0.98] transition-all cursor-pointer"
+      >
+        <span>← Return to Homepage</span>
+      </a>
+    </div>
+
+    <!-- Suggested Tools Grid -->
+    <div class="mt-16 text-left border-t border-neutral-200 dark:border-neutral-800 pt-12">
+      <h2 class="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500 mb-6 font-semibold text-center sm:text-left">
+        Explore Free Image Resizing Tools
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {toolShortcuts.map((tool) => (
+          <a
+            href={tool.href}
+            class="group rounded-2xl border border-[#e5e5ea] dark:border-[#2c2c2e] bg-white dark:bg-[#161618] p-5 shadow-2xs hover:border-neutral-400 dark:hover:border-neutral-600 hover:shadow-xs transition-all cursor-pointer flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-semibold text-[#1d1d1f] dark:text-white group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] transition-colors">
+                  {tool.title}
+                </span>
+                <span class="text-[10px] font-mono rounded-full bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 text-neutral-600 dark:text-neutral-300">
+                  {tool.badge}
+                </span>
+              </div>
+              <p class="text-xs text-[#636366] dark:text-neutral-300 leading-relaxed">
+                {tool.desc}
+              </p>
+            </div>
+            <div class="mt-4 flex items-center text-xs font-medium text-neutral-400 group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] transition-colors">
+              <span>Open Resizer</span>
+              <span class="ml-1 group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>

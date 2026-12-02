@@ -1,0 +1,166 @@
+---
+import type { BreadcrumbItem, SoftwareAppMeta } from '../data/seoData';
+import type { FAQItem } from './FAQSection.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noCanonical?: boolean;
+  keywords?: string[];
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  isHomePage?: boolean;
+  softwareApp?: SoftwareAppMeta;
+  breadcrumbItems?: BreadcrumbItem[];
+  faqs?: FAQItem[];
+  robots?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  noCanonical = false,
+  keywords = [],
+  ogImage = '/og/og-default.png',
+  ogImageAlt = title,
+  ogType = 'website',
+  isHomePage = false,
+  softwareApp,
+  breadcrumbItems,
+  faqs,
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+} = Astro.props;
+
+const siteDomain = 'imageresizerweb.com';
+const siteUrl = `https://${siteDomain}`;
+const siteName = 'Image Resizer Online';
+
+// Canonical and Open Graph absolute URLs
+const canonicalUrl = new URL(canonicalPath, siteUrl).href;
+const fullOgImageUrl = new URL(ogImage, siteUrl).href;
+
+// 1. WebSite Schema (Homepage only)
+const websiteSchema = isHomePage
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: siteName,
+      url: `${siteUrl}/`,
+      description: description,
+      inLanguage: 'en-US',
+    }
+  : null;
+
+// 2. Organization Schema (Homepage only)
+const organizationSchema = isHomePage
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: siteName,
+      url: `${siteUrl}/`,
+      logo: `${siteUrl}/favicon.svg`,
+    }
+  : null;
+
+// 3. SoftwareApplication Schema (Tool pages)
+const softwareAppSchema = softwareApp
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: softwareApp.name,
+      applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'Any modern web browser (Windows, macOS, iOS, Android, Linux)',
+      browserRequirements: 'Requires JavaScript. Requires HTML5 Canvas support.',
+      url: canonicalUrl,
+      description: softwareApp.description || description,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      ...(softwareApp.featureList && softwareApp.featureList.length > 0
+        ? { featureList: softwareApp.featureList }
+        : {}),
+    }
+  : null;
+
+// 4. BreadcrumbList Schema
+const breadcrumbSchema =
+  breadcrumbItems && breadcrumbItems.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbItems.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.name,
+          item: item.url.startsWith('http') ? item.url : `${siteUrl}${item.url}`,
+        })),
+      }
+    : null;
+
+// 5. FAQPage Schema
+const faqSchema =
+  faqs && faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer.replace(/<[^>]*>?/gm, '').trim(),
+          },
+        })),
+      }
+    : null;
+---
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+{!noCanonical && <link rel="canonical" href={canonicalUrl} />}
+<meta name="robots" content={robots} />
+{keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={fullOgImageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalUrl} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={fullOgImageUrl} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
+
+<!-- Structured Data (JSON-LD) -->
+{websiteSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+)}
+{organizationSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+)}
+{softwareAppSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(softwareAppSchema)} />
+)}
+{breadcrumbSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+)}
+{faqSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+)}

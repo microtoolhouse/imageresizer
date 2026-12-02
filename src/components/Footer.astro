@@ -1,0 +1,99 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-[#d2d2d7]/50 dark:border-[#2c2c2e] bg-[#f5f5f7] dark:bg-[#0f0f11] text-neutral-600 dark:text-neutral-300 transition-colors">
+  <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
+      <!-- Col 1: Brand & Privacy Pledge -->
+      <div class="md:col-span-1">
+        <a href="/" class="flex items-center gap-2.5 text-[#1d1d1f] dark:text-white font-semibold tracking-tight">
+          <img
+            src="/favicon.svg"
+            alt="Image Resizer Online Logo"
+            width="28"
+            height="28"
+            loading="lazy"
+            decoding="async"
+            class="h-7 w-7 rounded-lg shadow-xs object-contain border border-black/5 dark:border-white/10"
+          />
+          <span>Image Resizer</span>
+        </a>
+        <p class="mt-3 text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
+          The private, precision-engineered online image resizing utility. Zero uploads, absolute confidentiality.
+        </p>
+        
+      </div>
+
+      <!-- Col 2: Image Resizer Tools -->
+      <div>
+        <h3 class="text-xs uppercase tracking-wider text-[#1d1d1f] dark:text-white font-semibold">Image Tools</h3>
+        <ul class="mt-3 space-y-2 text-xs text-neutral-600 dark:text-neutral-300">
+          <li>
+            <a href="/" class="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Free Online Image Resizer</a>
+          </li>
+          <li>
+            <a href="/bulk-image-resizer/" class="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Bulk Image Resizer (Batch ZIP)</a>
+          </li>
+          <li>
+            <a href="/instagram-image-resizer/" class="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Instagram Resizer (1:1, 4:5, 9:16)</a>
+          </li>
+          <li>
+            <a href="/#supported-formats" class="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Supported Formats (JPG, PNG, WebP)</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Target File Size Tools -->
+      <div>
+        <h3 class="text-xs uppercase tracking-wider text-[#1d1d1f] dark:text-white font-semibold">Exact KB Compression</h3>
+        <ul class="mt-3 space-y-2 text-xs text-neutral-600 dark:text-neutral-300">
+          <li>
+            <a href="/resize-image-to-20kb/" class="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Resize Image to 20KB</a>
+          </li>
+          <li>
+            <a href="/resize-image-to-50kb/" class="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Resize Image to 50KB</a>
+          </li>
+          <li>
+            <a href="/resize-image-to-100kb/" class="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Resize Image to 100KB</a>
+          </li>
+          <li>
+            <a href="/resize-image-to-20kb/#signature-guide" class="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Signature & Document Optimizer</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Legal & Company -->
+      <div>
+        <h3 class="text-xs uppercase tracking-wider text-[#1d1d1f] dark:text-white font-semibold">Information & Legal</h3>
+        <ul class="mt-3 space-y-2 text-xs text-neutral-600 dark:text-neutral-300">
+          <li>
+            <a href="/privacy-policy/" class="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Privacy Policy</a>
+          </li>
+          <li>
+            <a href="/about/" class="hover:text-black dark:hover:text-white transition-colors cursor-pointer">About Us</a>
+          </li>
+          <li>
+            <a href="/terms/" class="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Terms & Conditions</a>
+          </li>
+          <li>
+            <a href="/contact/" class="hover:text-black dark:hover:text-white transition-colors cursor-pointer">Contact Us</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#d2d2d7]/40 dark:border-[#2c2c2e] pt-6 sm:flex-row text-xs text-neutral-500 dark:text-neutral-300">
+      <p>© {currentYear} Image Resizer Web. All rights reserved.</p>
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+        <a href="/privacy-policy/" class="hover:text-black dark:hover:text-white transition-colors">Privacy Policy</a>
+        <a href="/about/" class="hover:text-black dark:hover:text-white transition-colors">About Us</a>
+        <a href="/terms/" class="hover:text-black dark:hover:text-white transition-colors">Terms & Conditions</a>
+        <a href="/contact/" class="hover:text-black dark:hover:text-white transition-colors">Contact Us</a>
+        <span class="hidden sm:inline text-neutral-400">•</span>
+        <span>Local-First • Zero Cloud Uploads</span>
+      </div>
+    </div>
+  </div>
+</footer>

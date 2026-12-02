@@ -1,0 +1,10 @@
+# ==============================================================================
+# Cloudflare Pages _redirects Configuration for imageresizerweb.com
+# ==============================================================================
+
+# Canonical Domain Redirection: www to non-www (Permanent 301)
+http://www.imageresizerweb.com/*  https://imageresizerweb.com/:splat  301!
+https://www.imageresizerweb.com/* https://imageresizerweb.com/:splat  301!
+
+# Protocol Redirection: HTTP to HTTPS (Permanent 301)
+http://imageresizerweb.com/*      https://imageresizerweb.com/:splat  301!

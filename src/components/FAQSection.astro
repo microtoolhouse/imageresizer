@@ -1,0 +1,49 @@
+---
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  faqs: FAQItem[];
+}
+
+const {
+  title = 'Frequently Asked Questions',
+  subtitle = 'Find answers to common questions about image resizing, compression targets, and browser processing.',
+  faqs,
+} = Astro.props;
+---
+
+<section class="my-20 w-full content-auto" aria-labelledby="faq-heading">
+  <div class="mx-auto max-w-3xl">
+    <div class="text-center mb-10">
+      <h2 id="faq-heading" class="text-2xl sm:text-4xl font-semibold tracking-tight text-[#1d1d1f] dark:text-white">
+        {title}
+      </h2>
+      <p class="mt-2 text-xs sm:text-sm text-[#636366] dark:text-neutral-300">
+        {subtitle}
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      {faqs.map((faq) => (
+        <details class="group rounded-2xl border border-[#e5e5ea] dark:border-[#2c2c2e] bg-white dark:bg-[#161618] p-5 sm:p-6 shadow-2xs transition-all open:border-[#d2d2d7] dark:open:border-[#3a3a3c]">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-sm sm:text-base font-semibold text-[#1d1d1f] dark:text-white focus:outline-hidden select-none">
+            <span class="pr-4">{faq.question}</span>
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white transition-transform duration-200 group-open:rotate-180">
+              <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </span>
+          </summary>
+          <div class="mt-3 text-xs sm:text-sm leading-relaxed text-neutral-700 dark:text-white pt-3 border-t border-neutral-100 dark:border-neutral-800 font-normal">
+            {faq.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

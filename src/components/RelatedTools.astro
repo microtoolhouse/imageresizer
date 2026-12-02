@@ -1,0 +1,112 @@
+---
+interface ToolCard {
+  title: string;
+  href: string;
+  description: string;
+  badge?: string;
+  icon: string;
+}
+
+interface Props {
+  currentToolHref?: string;
+}
+
+const { currentToolHref } = Astro.props;
+
+const allTools: ToolCard[] = [
+  {
+    title: 'Free Online Image Resizer',
+    href: '/',
+    description: 'Custom dimensions, aspect ratio lock, format conversion, and real-time preview.',
+    badge: 'Popular',
+    icon: 'sliders',
+  },
+  {
+    title: 'Resize Image to 20KB',
+    href: '/resize-image-to-20kb/',
+    description: 'Compress photo or signature under 20KB for government job and entrance exam portals.',
+    badge: '20KB Target',
+    icon: 'file-check',
+  },
+  {
+    title: 'Resize Image to 50KB',
+    href: '/resize-image-to-50kb/',
+    description: 'Optimize passport photos, visas, and employment forms to strictly under 50KB.',
+    badge: '50KB Target',
+    icon: 'id-card',
+  },
+  {
+    title: 'Resize Image to 100KB',
+    href: '/resize-image-to-100kb/',
+    description: 'Compress web images and blog banners under 100KB for maximum page speed.',
+    badge: '100KB Target',
+    icon: 'gauge',
+  },
+  {
+    title: 'Bulk Image Resizer',
+    href: '/bulk-image-resizer/',
+    description: 'Batch resize dozens of photos simultaneously and download all results in a single ZIP.',
+    badge: 'Batch ZIP',
+    icon: 'layers',
+  },
+  {
+    title: 'Instagram Image Resizer',
+    href: '/instagram-image-resizer/',
+    description: 'Presets for Instagram 1:1 Square, 4:5 Portrait, and 9:16 Story without awkward cropping.',
+    badge: 'Presets',
+    icon: 'instagram',
+  },
+];
+
+const visibleTools = allTools.filter((t) => t.href !== currentToolHref);
+---
+
+<section class="my-20 w-full border-t border-[#e5e5ea] dark:border-[#2c2c2e] pt-14 content-auto" aria-labelledby="related-tools-heading">
+  <div class="mx-auto max-w-5xl">
+    <div class="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-neutral-400 dark:text-neutral-500">Suite</span>
+        <h2 id="related-tools-heading" class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mt-1">
+          Explore Specialized Tools
+        </h2>
+      </div>
+      <a href="/" class="text-xs sm:text-sm font-medium text-[#0071e3] hover:underline flex items-center gap-1 cursor-pointer">
+        <span>All Utilities</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {visibleTools.map((tool) => (
+        <a
+          href={tool.href}
+          class="group relative flex flex-col justify-between rounded-3xl border border-[#e5e5ea] dark:border-[#2c2c2e] bg-white dark:bg-[#161618] p-6 transition-all duration-200 hover:border-[#d2d2d7] dark:hover:border-[#38383a] hover:shadow-xs cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center rounded-full bg-[#f5f5f7] dark:bg-[#2c2c2e] px-3 py-1 text-[11px] font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">
+                {tool.badge}
+              </span>
+              <span class="text-neutral-400 dark:text-neutral-500 group-hover:text-[#1d1d1f] dark:group-hover:text-white transition-colors">
+                →
+              </span>
+            </div>
+            <h3 class="text-base font-semibold text-[#1d1d1f] dark:text-white group-hover:text-black dark:group-hover:text-white">
+              {tool.title}
+            </h3>
+            <p class="mt-2 text-xs leading-relaxed text-[#636366] dark:text-neutral-300">
+              {tool.description}
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs text-[#636366] dark:text-neutral-400">
+            <span>100% On-Device</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#0071e3] group-hover:bg-[#0077ed] text-white px-4 py-2 text-xs md:text-sm font-semibold shadow-xs hover:shadow-sm transition-all">
+              <span>Open Tool</span>
+              <span>→</span>
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
